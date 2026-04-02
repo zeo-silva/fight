@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Fight Game</title>
+</head>
+<body>
+
+<h1>👊 Fight Game</h1>
+
+<button onclick="fight()">Punch (Free)</button>
+
+<p id="result"></p>
+
+<script>
+async function fight() {
+  const res = await fetch("http://localhost:3000/fight", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      user: "riskart",
+      mode: "free"
+    })
+  });
+
+  const data = await res.json();
+
+  document.getElementById("result").innerText =
+    "Reward: " + data.reward +
+    " | Points: " + data.points +
+    " | Total: " + data.total;
+}
+</script>
+
+</body>
+</html>
